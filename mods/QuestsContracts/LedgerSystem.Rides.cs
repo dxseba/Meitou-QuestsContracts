@@ -70,7 +70,7 @@ sealed partial class LedgerSystem
 
         string outcome = paid ? (s.Kind == 8 ? "A gift" : "Paid") : scam ? "Betrayed" : "Failed";
         string gift = slot.GiftName.Length > 0 ? slot.GiftName : "something";
-        string reward = paid && s.Kind == 8 ? $"a gift: {gift}" : paid ? $"{slot.Pay} cats" : "nothing";
+        string reward = paid && s.Kind == 8 ? (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"подарок: {gift}" : $"a gift: {gift}") : paid ? (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{slot.Pay} катов" : $"{slot.Pay} cats") : "nothing";
         _state.Event(_day, $"{(s.Kind == 9 ? "Caravan master" : "Debtor")} {slot.TargetName}: {outcome.ToLowerInvariant()}");
         Rest(world, slot);
         CutLoose(world, slot);
@@ -210,7 +210,7 @@ sealed partial class LedgerSystem
             slot.State = 2;
             slot.TalkTries = 0;
             if (slot.Kind == 13) _rescueAsk = Roll(100) < RescueAskPct ? 1 : 0;
-            string news = slot.Kind == 13 ? $"{slot.TargetName} is out of {slot.DestName}" : $"{slot.TargetName} reached {slot.DestName} with you";
+            string news = slot.Kind == 13 ? (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{slot.TargetName} за пределами поселения {slot.DestName}" : $"{slot.TargetName} is out of {slot.DestName}") : (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{slot.TargetName} вместе с вами добрался до поселения {slot.DestName}" : $"{slot.TargetName} reached {slot.DestName} with you");
             _state.Event(_day, news);
             Talk(world, slot, id);
             return;

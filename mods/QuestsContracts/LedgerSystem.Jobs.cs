@@ -20,7 +20,7 @@ sealed partial class LedgerSystem
             int rep = kept ? -RepKept : -RepFail;
             _state.Close(s, _day, "Failed", kept ? "nothing - done, never reported" : "nothing - the clock ran out");
             BumpRep(s.Giver, rep, kept ? "kept what was owed" : "failed");
-            _state.Event(_day, $"Job {s.Kind} ({s.Type}) for {s.Giver.Npc} in {s.Giver.Town} FAILED");
+            _state.Event(_day, (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Задание {s.Kind} ({s.Type}) для {s.Giver.Npc} в поселении {s.Giver.Town} провалено" : $"Job {s.Kind} ({s.Type}) for {s.Giver.Npc} in {s.Giver.Town} FAILED"));
             _state.FailPending = 1;
         }
     }
@@ -36,7 +36,7 @@ sealed partial class LedgerSystem
             if (!world.Characters.TryResolveNext(id, out int i) || world.Characters.Cold(i)?.Medical is not { Incapacitated: true }) continue;
 
             s.State = 2;
-            _state.Event(_day, $"{s.TargetName} is down: tell {s.Giver.Npc}");
+            _state.Event(_day, (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{s.TargetName} повержен. Сообщите об этом персонажу {s.Giver.Npc}" : $"{s.TargetName} is down: tell {s.Giver.Npc}"));
         }
     }
 
@@ -64,7 +64,7 @@ sealed partial class LedgerSystem
         s.Target = world.LastingIds.GetOrGive(id).Value;
         s.TargetKind = kind;
         s.TargetName = name;
-        _state.Event(_day, $"The {s.Type} target is {name}");
+        _state.Event(_day, (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Задание «{s.Type}». Цель: {name}" : $"The {s.Type} target is {name}"));
     }
 
     /// <summary>The per-kind state and carried counts, the offers and the gates; published for the dialogue.</summary>

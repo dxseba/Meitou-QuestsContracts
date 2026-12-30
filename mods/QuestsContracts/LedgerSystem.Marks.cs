@@ -101,8 +101,8 @@ sealed partial class LedgerSystem
         {
             if (!_state.Posters.TryGetValue(b.Poster, out var t) || t.ReadDay < 0) continue;
 
-            string seen = t.SeenDay >= 0 ? $", seen in {t.SeenTown} on day {t.SeenDay}" : "";
-            string state = t.ClaimedDay >= 0 ? $"claimed on day {t.ClaimedDay}" : $"{b.Reward} cats, {b.Faction}";
+            string seen = t.SeenDay >= 0 ? (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $", последнее место встречи: {t.SeenTown}, день {t.SeenDay}" : $", seen in {t.SeenTown} on day {t.SeenDay}") : "";
+            string state = t.ClaimedDay >= 0 ? (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"награда получена в день {t.ClaimedDay}" : $"claimed on day {t.ClaimedDay}") : (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{b.Reward} катов, {b.Faction}" : $"{b.Reward} cats, {b.Faction}");
             lines.Add($"{b.Name}: {state}{seen}");
         }
 

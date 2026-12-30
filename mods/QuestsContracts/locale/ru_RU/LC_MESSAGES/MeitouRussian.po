@@ -1,0 +1,85 @@
+msgid ""
+msgstr ""
+"Language: ru_RU\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Ledger signal"
+msgstr "Уведомление журнала"
+
+msgid "Quests & Contracts"
+msgstr "Квесты и контракты"
+
+msgid "Pickpocket"
+msgstr "Обокрасть"
+
+msgid "Metal Chest"
+msgstr "Металлический сундук"
+
+msgid "Secure Wooden Chest"
+msgstr "Прочный деревянный сундук"
+
+msgid "Shinobi Thieves"
+msgstr "Воры Шиноби"
+
+msgid "nothing - done, never reported"
+msgstr "Ничего - сделано, никогда не сообщается"
+
+msgid "nothing - the clock ran out"
+msgstr "Ничего - часы закончились"
+
+msgid "nothing - you took his side"
+msgstr "Ничего - ты принял его сторону"
+
+msgid "A gift"
+msgstr "Подарок"
+
+msgid "He is out. Tell the boss."
+msgstr "Он вышел. Скажи боссу."
+
+msgid "nothing - he was gone before you got there"
+msgstr "Ничего - он ушел до того, как ты туда попала"
+
+msgid "He was gone before you got there."
+msgstr "Его не было до того, как ты туда попал."
+
+msgid "Half pay"
+msgstr "Половина оплаты"
+
+msgid "Done and failed"
+msgstr "Завершённые и проваленные"
+
+msgid "The Ledger"
+msgstr "Журнал заданий"
+
+msgid "Nothing yet."
+msgstr "Пока ничего."
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Sneak first to pickpocket."
+msgstr "Сначала прокрадывайся к карманнику."
+
+msgid "Last dialogue context used by the Ledger."
+msgstr "Контекст последнего диалога, используемый регистратором."
+
+msgid "No active Ledger."
+msgstr "Нет активного журнала заданий."
+
+msgid "Open the Ledger"
+msgstr "Открыть журнал заданий"
+
+msgid "Ledger"
+msgstr "Журнал заданий"
+
+msgid "Quests and contracts (default Alt+J or Ctrl+Shift+K)"
+msgstr "Квесты и контракты (дефолт) Alt+J или Ctrl+Shift+K)"
+
+msgid "Ledger overlay (hold)"
+msgstr "Журнал поверх игры (удерживать)"
+
+msgid "Ledger readout"
+msgstr "Сводка заданий"
+
+msgid "day"
+msgstr "день"

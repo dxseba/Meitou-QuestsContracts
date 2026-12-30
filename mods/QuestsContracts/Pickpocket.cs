@@ -33,7 +33,7 @@ sealed class Pickpockets
         if (!table.TryResolveNext(order.Thief, out int t) || table.Cold(t) is not { IsPlayer: true } thief) return;
         if (!Orders.Has(thief, CharacterOrders.Sneak))
         {
-            world.Post("Sneak first to pickpocket.");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? "Сначала перейдите в режим скрытности." : "Sneak first to pickpocket."));
             return;
         }
 
@@ -43,7 +43,7 @@ sealed class Pickpockets
         float chance = 1.1f * (thief.Stats?[StatsEnumerated.Thieving] ?? 0) / 100;
         if (crimes.StealRoll(world, order.Thief, order.Mark, chance, mark.Faction, order.Mark))
         {
-            world.Post($"Caught with your hand in {mark.Name}'s pack.");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Вас поймали при попытке обокрасть персонажа {mark.Name}." : $"Caught with your hand in {mark.Name}'s pack."));
             return;
         }
 

@@ -82,8 +82,8 @@ sealed partial class LedgerSystem
         Shape(world, slot, s, w, npc);
 
         _offerTarget = CharacterId.None;
-        string bound = s.Dest != 0 ? $", bound for {s.DestName}" : "";
-        _state.Event(_day, $"Took {slot.Type} work (job {s.Kind}) from {w.Npc} in {w.Town}{bound}");
+        string bound = s.Dest != 0 ? (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $", пункт назначения: {s.DestName}" : $", bound for {s.DestName}") : "";
+        _state.Event(_day, (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Принято задание «{slot.Type}» (№ {s.Kind}). Заказчик: {w.Npc}, место: {w.Town}{bound}" : $"Took {slot.Type} work (job {s.Kind}) from {w.Npc} in {w.Town}{bound}"));
     }
 
     Slot NewSlot(Signal s, Who w, int code) => new()
@@ -138,7 +138,7 @@ sealed partial class LedgerSystem
         if (slot is not null)
         {
             if (s.Kind is 12 or 13) _state.Done["heist:lastdest"] = slot.Dest;
-            _state.Close(slot, _day, s.Half ? "Half pay" : "Paid", s.Half ? "half pay" : $"{slot.Pay} cats");
+            _state.Close(slot, _day, s.Half ? "Half pay" : "Paid", s.Half ? "half pay" : (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{slot.Pay} катов" : $"{slot.Pay} cats"));
         }
 
         _state.Done[$"{w.Town}:{s.Kind}"] = _day;
@@ -158,7 +158,7 @@ sealed partial class LedgerSystem
         }
 
         BumpRep(w, -RepFail, s.What);
-        _state.Event(_day, $"Gave up job {s.Kind} at {w.Npc} in {w.Town}");
+        _state.Event(_day, (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Отказ от задания № {s.Kind}. Заказчик: {w.Npc}, место: {w.Town}" : $"Gave up job {s.Kind} at {w.Npc} in {w.Town}"));
     }
 
     void DebtPaid(World world, Signal s, Who w, CharacterId npc, int code)
@@ -177,7 +177,7 @@ sealed partial class LedgerSystem
         if (LedgerState.Get(_state.Done, key, 0) != 0) return;
 
         _state.Done[key] = 1;
-        _state.Event(_day, $"A word from {w.Npc}: new work opens");
+        _state.Event(_day, (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Сообщение от {w.Npc}: появилась новая работа" : $"A word from {w.Npc}: new work opens"));
     }
 
     #endregion
@@ -199,7 +199,7 @@ sealed partial class LedgerSystem
 
         (t.ReadDay, t.ReadTown) = (_day, w.Town);
         string by = b.Faction.Length > 0 ? b.Faction : "the law";
-        _state.Event(_day, $"{w.Npc} handed you a poster: {b.Name}, {b.Reward} cats, wanted by {by}");
+        _state.Event(_day, (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{w.Npc} передаёт вам объявление о розыске. Цель: {b.Name}, награда: {b.Reward} катов. Заказчик: {by}" : $"{w.Npc} handed you a poster: {b.Name}, {b.Reward} cats, wanted by {by}"));
     }
 
     void Heard(Signal s)

@@ -57,8 +57,8 @@ sealed partial class LedgerSystem
             if (!chest.Contents!.Add(item)) continue;
 
             string name = _population.Db.Find(chest.RecordId)?.Name ?? "chest";
-            (slot.Found, slot.FoundIndex, slot.Scouted) = ($"the {name} in {TownName(chest.Position)}", wi + 1, true);
-            _state.Event(_day, $"The book says: {slot.Found}");
+            (slot.Found, slot.FoundIndex, slot.Scouted) = ((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{name} в поселении {TownName(chest.Position)}" : $"the {name} in {TownName(chest.Position)}"), wi + 1, true);
+            _state.Event(_day, (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"В книге сказано: {slot.Found}" : $"The book says: {slot.Found}"));
             return true;
         }
 
@@ -107,7 +107,7 @@ sealed partial class LedgerSystem
             if (idx < 0) continue;
 
             string chest = _population.Db.Find(f.RecordId)?.Name ?? "chest";
-            if (slot.FoundIndex != idx + 1) slot.Found = $"a marked piece, in the {chest}, {slot.DestName}";
+            if (slot.FoundIndex != idx + 1) slot.Found = (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"помеченный предмет, место хранения: {chest}, {slot.DestName}" : $"a marked piece, in the {chest}, {slot.DestName}");
             (_scoutFound, slot.FoundIndex) = (idx + 1, idx + 1);
             return;
         }

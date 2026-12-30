@@ -91,7 +91,7 @@ sealed class LedgerState
 
     public void Event(int day, string text)
     {
-        Events.Add($"Day {day}: {text}");
+        Events.Add((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"День {day}: {text}" : $"Day {day}: {text}"));
         if (Events.Count > 200) Events.RemoveAt(0);
     }
 

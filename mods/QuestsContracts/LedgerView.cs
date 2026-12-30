@@ -9,7 +9,7 @@ sealed record LedgerView(int Day, IReadOnlyList<string> Contracts, IReadOnlyList
 {
     public static LedgerView Of(LedgerState state, int day, IReadOnlyList<string> readout, IReadOnlyList<string> bounties) => new(day,
         [.. state.Slots.Select(s => Contract(s, day))],
-        [.. state.History.AsEnumerable().Reverse().Select(c => $"{c.Outcome}: {c.Type} for {c.Giver} in {c.Town}{Object(c.Target)} - {c.Reward}")],
+        [.. state.History.AsEnumerable().Reverse().Select(c => (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{c.Outcome}: {c.Type} для {c.Giver} в поселении {c.Town}{Object(c.Target)} — {c.Reward}" : $"{c.Outcome}: {c.Type} for {c.Giver} in {c.Town}{Object(c.Target)} - {c.Reward}"))],
         [.. state.Rep.OrderByDescending(kv => kv.Value).ThenBy(kv => kv.Key, StringComparer.Ordinal)
             .Select(kv => $"{kv.Key.Replace(":", ": ")}  {kv.Value}")],
         [.. state.Events.AsEnumerable().Reverse()], bounties, readout);
@@ -26,8 +26,8 @@ sealed record LedgerView(int Day, IReadOnlyList<string> Contracts, IReadOnlyList
         string item = s.Item.Length > 0 ? s.Item : "items";
         string what = s.TargetName.Length > 0 ? $" - {s.TargetName}" : s.WantCount > 0 ? $" - {s.WantCount} {item}" : "";
         string where = s.DestName.Length > 0 ? $" to {s.DestName}" : "";
-        string state = s.State switch { 2 => "READY", 3 => "talked down", _ => $"{Math.Max(0, left)} day(s) left" };
-        return $"{s.Type} for {s.Giver.Npc} in {s.Giver.Town}{where}{what} ({state})";
+        string state = s.State switch { 2 => "READY", 3 => "talked down", _ => (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Осталось дней: {Math.Max(0, left)}" : $"{Math.Max(0, left)} day(s) left") };
+        return (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{s.Type} для {s.Giver.Npc} в поселении {s.Giver.Town}{where}{what} ({state})" : $"{s.Type} for {s.Giver.Npc} in {s.Giver.Town}{where}{what} ({state})");
     }
 
     static string Object(string target) => target.Length > 0 ? $" ({target})" : "";

@@ -28,6 +28,7 @@ public sealed class QuestsContractsMod : IMod, IModDataPhase
 
     public void Initialize(ModContext context)
     {
+        context.AddTranslations("MeitouRussian");
         if (s_tables is not { } tables) return;
 
         for (int i = 0; i < tables.Variables.Count; i++)

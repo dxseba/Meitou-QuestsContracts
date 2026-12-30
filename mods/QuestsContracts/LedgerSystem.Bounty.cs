@@ -90,7 +90,7 @@ sealed partial class LedgerSystem
         var b = _tables.Bounties.FirstOrDefault(b => Wanted(b, c) && Track(b.Poster).ClaimedDay < 0);
         if (b is null)
         {
-            _state.Event(_day, $"Claimed a bounty on {c.Name} ({by})");
+            _state.Event(_day, (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Получена награда за поимку: {c.Name} ({by})" : $"Claimed a bounty on {c.Name} ({by})"));
             return;
         }
 
@@ -98,7 +98,7 @@ sealed partial class LedgerSystem
         if (t.ReadDay < 0) (t.ReadDay, t.ReadTown) = (_day, town);
         t.ClaimedDay = _day;
         FactionRep(by, RepDone);
-        _state.Event(_day, $"Claimed the bounty on {b.Name}: {b.Reward} cats from {by}");
+        _state.Event(_day, (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Награда за поимку: {b.Name}. Получено {b.Reward} катов от {by}" : $"Claimed the bounty on {b.Name}: {b.Reward} cats from {by}"));
     }
 }
 
